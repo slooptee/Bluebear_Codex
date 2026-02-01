@@ -1,0 +1,139 @@
+// This is your Prisma schema file
+// https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// Source & Provenance Tracking
+// ============================================================================
+
+/// A data source with provenance information
+model Source {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  url         String?
+  license     String
+  licenseUrl  String?
+  notes       String?
+  acquiredAt  DateTime @default(now())
+  
+  translations  Translation[]
+  ingestionRuns IngestionRun[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("sources")
+}
+
+/// A record of a data ingestion run
+model IngestionRun {
+  id              String   @id @default(cuid())
+  sourceId        String
+  source          Source   @relation(fields: [sourceId], references: [id])
+  
+  filename        String
+  checksum        String   // SHA-256 of the input file
+  recordCount     Int      @default(0)
+  diffSummary     String?  // JSON summary of changes
+  importerVersion String
+  
+  status          IngestionStatus @default(PENDING)
+  errorMessage    String?
+  
+  startedAt       DateTime @default(now())
+  completedAt     DateTime?
+  
+  @@map("ingestion_runs")
+}
+
+enum IngestionStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+// ============================================================================
+// Bible Content
+// ============================================================================
+
+/// A Bible translation/version
+model Translation {
+  id        String   @id @default(cuid())
+  code      String   @unique // e.g., "WEB", "KJV"
+  name      String   // e.g., "World English Bible"
+  language  String   @default("en")
+  sourceId  String
+  source    Source   @relation(fields: [sourceId], references: [id])
+  
+  verses    Verse[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("translations")
+}
+
+/// A single Bible verse
+model Verse {
+  id            String      @id @default(cuid())
+  translationId String
+  translation   Translation @relation(fields: [translationId], references: [id])
+  
+  book          String      // 3-letter OSIS abbreviation (GEN, EXO, etc.)
+  chapter       Int
+  verse         Int
+  text          String
+  
+  // Pre-computed reference string for fast lookups
+  reference     String      // Format: "GEN.1.1"
+  
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  // Unique constraint: one verse per translation+book+chapter+verse
+  @@unique([translationId, book, chapter, verse])
+  
+  // Indexes for common queries
+  @@index([reference])
+  @@index([book, chapter])
+  @@index([translationId, reference])
+  
+  @@map("verses")
+}
+
+// ============================================================================
+// Cross-References
+// ============================================================================
+
+/// A cross-reference link between two verses
+model CrossRef {
+  id       String @id @default(cuid())
+  
+  fromRef  String // e.g., "GEN.1.1"
+  toRef    String // e.g., "JHN.1.1"
+  
+  weight   Float  @default(0.5) // 0-1 strength of connection
+  type     String? // e.g., "quote", "allusion", "parallel", "prophecy"
+  notes    String?
+  
+  createdAt DateTime @default(now())
+  
+  // Prevent duplicate references
+  @@unique([fromRef, toRef])
+  
+  // Indexes for graph traversal
+  @@index([fromRef])
+  @@index([toRef])
+  @@index([weight])
+  
+  @@map("cross_refs")
+}

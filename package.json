@@ -1,0 +1,43 @@
+{
+    "name": "bluebear-codex",
+    "version": "0.1.0",
+    "private": true,
+    "description": "An accurate, source-traceable Bible codex with fast search and graph visualizations",
+    "author": "Bluebear Studios LLC",
+    "license": "MIT",
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "scripts": {
+        "dev": "npm run dev --workspaces --if-present",
+        "dev:api": "npm run dev -w apps/api",
+        "dev:web": "npm run dev -w apps/web",
+        "build": "npm run build --workspaces --if-present",
+        "lint": "eslint . --ext .ts,.tsx",
+        "lint:fix": "eslint . --ext .ts,.tsx --fix",
+        "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+        "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+        "typecheck": "npm run typecheck --workspaces --if-present",
+        "test": "npm run test --workspaces --if-present",
+        "clean": "rimraf node_modules apps/*/node_modules packages/*/node_modules",
+        "db:migrate": "npm run db:migrate -w apps/api",
+        "db:generate": "npm run db:generate -w apps/api",
+        "ingest": "npm run ingest -w apps/api"
+    },
+    "devDependencies": {
+        "@types/node": "^20.10.0",
+        "@typescript-eslint/eslint-plugin": "^6.13.0",
+        "@typescript-eslint/parser": "^6.13.0",
+        "eslint": "^8.55.0",
+        "eslint-config-prettier": "^9.1.0",
+        "eslint-plugin-react": "^7.33.2",
+        "eslint-plugin-react-hooks": "^4.6.0",
+        "prettier": "^3.1.0",
+        "rimraf": "^5.0.5",
+        "typescript": "^5.3.2"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}

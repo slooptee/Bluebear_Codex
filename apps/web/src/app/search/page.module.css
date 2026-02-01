@@ -1,0 +1,139 @@
+.main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.backLink {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.backLink:hover {
+    color: var(--accent-primary);
+}
+
+.header h1 {
+    font-size: 1.5rem;
+}
+
+.content {
+    flex: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-lg);
+    width: 100%;
+}
+
+.loading {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-2xl);
+}
+
+.error,
+.empty {
+    text-align: center;
+    padding: var(--space-2xl);
+    color: var(--text-secondary);
+}
+
+.error {
+    background: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    border-radius: var(--radius-lg);
+}
+
+.results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.meta {
+    color: var(--text-secondary);
+}
+
+.meta strong {
+    color: var(--accent-primary);
+}
+
+.timing {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.item {
+    padding: var(--space-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--transition-fast);
+}
+
+.item:hover {
+    border-color: var(--border-light);
+}
+
+.itemHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.reference {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-decoration: none;
+}
+
+.reference:hover {
+    text-decoration: underline;
+}
+
+.translation {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.text {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+.actions {
+    margin-top: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--border-color);
+}
+
+.graphLink {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.graphLink:hover {
+    color: var(--accent-primary);
+}

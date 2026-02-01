@@ -1,0 +1,89 @@
+.form {
+    display: flex;
+    gap: var(--space-sm);
+    width: 100%;
+    max-width: 600px;
+}
+
+.inputWrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.icon {
+    position: absolute;
+    left: var(--space-md);
+    width: 20px;
+    height: 20px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.input {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    padding-left: calc(var(--space-md) + 28px);
+    font-size: 1rem;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--highlight);
+}
+
+.input::placeholder {
+    color: var(--text-muted);
+}
+
+.button {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: 1rem;
+    font-weight: 500;
+    color: white;
+    background: var(--accent-gradient);
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Large variant */
+.large .input {
+    padding: var(--space-md) var(--space-lg);
+    padding-left: calc(var(--space-lg) + 32px);
+    font-size: 1.125rem;
+}
+
+.large .icon {
+    left: var(--space-lg);
+    width: 24px;
+    height: 24px;
+}
+
+.large .button {
+    padding: var(--space-md) var(--space-xl);
+    font-size: 1.125rem;
+}
+
+@media (max-width: 640px) {
+    .form {
+        flex-direction: column;
+    }
+
+    .button {
+        width: 100%;
+    }
+}
